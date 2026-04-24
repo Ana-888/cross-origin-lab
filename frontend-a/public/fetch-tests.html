@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fetch tests</title>
+    <style>
+      body { font-family: system-ui, sans-serif; margin: 2rem; line-height: 1.5; }
+      button { margin: 0.25rem 0.5rem 0.25rem 0; }
+      pre { background: #111; color: #d6f5d6; padding: 1rem; white-space: pre-wrap; }
+    </style>
+  </head>
+  <body>
+    <h1>Cross-origin fetch tests</h1>
+    <p><a href="/">Back</a></p>
+    <p>These buttons issue requests from <code>frontend-a</code> to <code>http://localhost:4000</code>.</p>
+
+    <button data-test="public-get">GET /api/public</button>
+    <button data-test="no-cors-info">GET /api/no-cors-info</button>
+    <button data-test="echo-post">POST /api/echo</button>
+    <button data-test="set-cookie">GET /api/set-cookie</button>
+    <button data-test="check-cookie">GET /api/check-cookie with credentials</button>
+
+    <pre id="output">Click a button to run a test.</pre>
+
+    <script>
+      const apiOrigin = "http://localhost:4000";
+      const output = document.getElementById("output");
+
+      async function runTest(testName) {
+        output.textContent = "Running " + testName + "...";
+
+        try {
+          let response;
+
+          if (testName === "public-get") {
+            response = await fetch(apiOrigin + "/api/public");
+          } else if (testName === "no-cors-info") {
+            response = await fetch(apiOrigin + "/api/no-cors-info");
+          } else if (testName === "echo-post") {
+            response = await fetch(apiOrigin + "/api/echo", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                from: "frontend-a",
+                test: "POST /api/echo",
+              }),
+            });
+          } else if (testName === "set-cookie") {
+            response = await fetch(apiOrigin + "/api/set-cookie", {
+              credentials: "include",
+            });
+          } else if (testName === "check-cookie") {
+            response = await fetch(apiOrigin + "/api/check-cookie", {
+              credentials: "include",
+            });
+          }
+
+          const text = await response.text();
+          output.textContent =
+            "Status: " + response.status + "\n\n" + text;
+        } catch (error) {
+          output.textContent = "Request failed:\n\n" + error;
+        }
+      }
+
+      document.querySelectorAll("button[data-test]").forEach((button) => {
+        button.addEventListener("click", () => runTest(button.dataset.test));
+      });
+    </script>
+  </body>
+</html>

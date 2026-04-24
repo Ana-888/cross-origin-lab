@@ -1,0 +1,20 @@
+{
+  "name": "api-b",
+  "version": "1.0.0",
+  "description": "Resource and API origin for the cross-origin lab.",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js"
+  },
+  "keywords": [
+    "cors",
+    "cross-origin",
+    "security-lab"
+  ],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "express": "^5.2.1"
+  }
+}

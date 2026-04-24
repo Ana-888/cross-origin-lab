@@ -1,0 +1,20 @@
+{
+  "name": "frontend-a",
+  "version": "1.0.0",
+  "description": "Static test pages for the cross-origin lab frontend origin.",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js"
+  },
+  "keywords": [
+    "cors",
+    "cross-origin",
+    "security-lab"
+  ],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "express": "^5.2.1"
+  }
+}

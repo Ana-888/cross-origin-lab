@@ -1,0 +1,8 @@
+node_modules/
+frontend-a/node_modules/
+api-b/node_modules/
+.idea/
+*.iml
+.DS_Store
+npm-debug.log*
+dist/

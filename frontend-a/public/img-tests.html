@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Image tests</title>
+    <style>
+      body { font-family: system-ui, sans-serif; margin: 2rem; line-height: 1.5; }
+      .grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+      figure { border: 1px solid #ccc; padding: 1rem; margin: 0; }
+      img { max-width: 100%; border: 1px solid #ddd; }
+      code { background: #f3f3f3; padding: 0.15rem 0.35rem; }
+    </style>
+  </head>
+  <body>
+    <h1>Cross-origin image loading</h1>
+    <p><a href="/">Back</a></p>
+    <div class="grid">
+      <figure>
+        <figcaption>Plain image request with no <code>crossorigin</code> attribute.</figcaption>
+        <img src="http://localhost:4000/img/sample.png" alt="plain remote image" />
+      </figure>
+      <figure>
+        <figcaption><code>crossorigin="anonymous"</code> requests CORS-enabled image fetches without credentials.</figcaption>
+        <img crossorigin="anonymous" src="http://localhost:4000/img/sample.png" alt="anonymous remote image" />
+      </figure>
+      <figure>
+        <figcaption><code>crossorigin="use-credentials"</code> sends credentials if the policy allows them.</figcaption>
+        <img crossorigin="use-credentials" src="http://localhost:4000/img/sample.png" alt="credentialed remote image" />
+      </figure>
+    </div>
+  </body>
+</html>
