@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Relaxed CSP tests</title>
+    <link rel="stylesheet" href="/css/lab.css" />
+    <script src="/js/csp-relaxed-tests.js" defer></script>
+    <script>
+      window.inlineScriptExecuted = true;
+    </script>
+  </head>
+  <body>
+    <h1>Relaxed CSP tests</h1>
+    <p><a href="/">Back</a></p>
+    <p>This page contains intentional inline and eval payloads for comparing the baseline and relaxed CSP profiles.</p>
+
+    <div id="inline-style-target" class="test-box" style="background-color: rgb(217, 247, 220);">
+      Inline style payload target.
+    </div>
+
+    <ul id="results" class="result-list">
+      <li>Waiting for CSP checks.</li>
+    </ul>
+  </body>
+</html>

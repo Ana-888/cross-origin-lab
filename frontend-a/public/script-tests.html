@@ -4,11 +4,8 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Script tests</title>
-    <style>
-      body { font-family: system-ui, sans-serif; margin: 2rem; line-height: 1.5; }
-      button { margin-right: 0.5rem; }
-      #status { margin-top: 1rem; white-space: pre-wrap; background: #f3f3f3; padding: 1rem; }
-    </style>
+    <link rel="stylesheet" href="/css/lab.css" />
+    <script src="/js/script-tests.js" defer></script>
   </head>
   <body>
     <h1>Remote script tests</h1>
@@ -19,37 +16,6 @@
     <button data-mode="anonymous">Load with crossorigin="anonymous"</button>
     <button data-mode="use-credentials">Load with crossorigin="use-credentials"</button>
 
-    <div id="status">No remote script loaded yet.</div>
-
-    <script>
-      const status = document.getElementById("status");
-
-      function renderStatus(prefix) {
-        const execution = window.apiBRemoteExecution || null;
-        status.textContent = prefix + "\n\nwindow.apiBRemoteExecution = " + JSON.stringify(execution, null, 2);
-      }
-
-      function loadScript(mode) {
-        delete window.apiBRemoteExecution;
-        document.querySelectorAll("script[data-remote-script]").forEach((node) => node.remove());
-
-        const script = document.createElement("script");
-        script.src = "http://localhost:4000/js/remote.js?mode=" + encodeURIComponent(mode) + "&t=" + Date.now();
-        script.dataset.remoteScript = "true";
-
-        if (mode !== "none") {
-          script.crossOrigin = mode;
-        }
-
-        script.onload = () => renderStatus("Remote script loaded.");
-        script.onerror = () => renderStatus("Remote script failed to load.");
-
-        document.body.appendChild(script);
-      }
-
-      document.querySelectorAll("button[data-mode]").forEach((button) => {
-        button.addEventListener("click", () => loadScript(button.dataset.mode));
-      });
-    </script>
+    <div id="status" class="status">No remote script loaded yet.</div>
   </body>
 </html>

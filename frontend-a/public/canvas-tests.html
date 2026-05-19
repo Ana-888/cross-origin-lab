@@ -4,11 +4,8 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Canvas tests</title>
-    <style>
-      body { font-family: system-ui, sans-serif; margin: 2rem; line-height: 1.5; }
-      canvas { border: 1px solid #333; display: block; margin: 1rem 0; }
-      #result { white-space: pre-wrap; background: #f3f3f3; padding: 1rem; }
-    </style>
+    <link rel="stylesheet" href="/css/lab.css" />
+    <script src="/js/canvas-tests.js" defer></script>
   </head>
   <body>
     <h1>Canvas taint test</h1>
@@ -16,39 +13,6 @@
     <p>This page loads an image from <code>api-b</code>, draws it into a canvas, then attempts pixel access.</p>
     <button id="run">Run canvas test</button>
     <canvas id="canvas" width="160" height="160"></canvas>
-    <div id="result">Not run yet.</div>
-
-    <script>
-      const imageUrl = "http://localhost:4000/img/sample.png";
-      const canvas = document.getElementById("canvas");
-      const result = document.getElementById("result");
-      const ctx = canvas.getContext("2d");
-
-      document.getElementById("run").addEventListener("click", () => {
-        result.textContent = "Loading image...";
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-        const image = new Image();
-        image.crossOrigin = "anonymous";
-
-        image.onload = () => {
-          ctx.drawImage(image, 0, 0, canvas.width, canvas.height);
-
-          try {
-            ctx.getImageData(0, 0, 1, 1);
-            canvas.toDataURL();
-            result.textContent = "Success: canvas remained readable after drawing the cross-origin image.";
-          } catch (error) {
-            result.textContent = "Failure: canvas is tainted.\n\n" + error;
-          }
-        };
-
-        image.onerror = (error) => {
-          result.textContent = "Image failed to load.\n\n" + error;
-        };
-
-        image.src = imageUrl + "?t=" + Date.now();
-      });
-    </script>
+    <div id="result" class="status">Not run yet.</div>
   </body>
 </html>

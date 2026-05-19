@@ -56,6 +56,7 @@ Open:
 - `/img-tests.html`: image loading with no `crossorigin`, `anonymous`, and `use-credentials`
 - `/canvas-tests.html`: draw a remote image to canvas and test for tainting
 - `/script-tests.html`: load remote JavaScript from `api-b` with different `crossorigin` settings
+- `/csp-relaxed-tests.html`: compare inline script, inline style, and `eval()` behavior under baseline and relaxed CSP profiles
 - `/iframe-tests.html`: embed `api-b` HTML for frame policy experiments
 
 ## API and resources
@@ -79,6 +80,8 @@ The route mix above is intentional for lab semantics: `api-b` is not modeled as 
 
 - Frontend Nginx: `baseline.conf`
 - API Nginx: `cors-allow-frontend.conf` and `corp-cross-origin.conf`
+
+The default frontend baseline intentionally blocks inline scripts, inline styles, and `eval()` while allowing the explicit cross-origin resources used by the lab (`http://localhost:4000` for fetch, image, script, and iframe tests). Use `relaxed-csp.conf` only for experiments that need to demonstrate the effect of `unsafe-inline` or `unsafe-eval`, such as `/csp-relaxed-tests.html`.
 
 Additional policy files are included for later experiments:
 
