@@ -59,6 +59,10 @@ Open:
 - `/csp-relaxed-tests.html`: compare inline script, inline style, and `eval()` behavior under baseline and relaxed CSP profiles
 - `/iframe-tests.html`: embed `api-b` HTML for frame policy experiments
 
+## Validation status
+
+The current release is validated manually in the browser, including observation of page output, Network activity, and Console messages in DevTools. Automated tests are planned for a future release using Playwright.
+
 ## API and resources
 
 `api-b` exposes the current origin-B test surface:
